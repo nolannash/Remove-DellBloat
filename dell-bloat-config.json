@@ -1,0 +1,112 @@
+{
+  "_info": "Configuration for Remove-DellBloat toolkit. Controls which Dell apps and services are discovered, removed, or disabled.",
+  "_notes": [
+    "Matching uses -match (regex). Names are escaped automatically by the scripts.",
+    "Fields prefixed with '_' are metadata/documentation and ignored by scripts.",
+    "The 'mode' field controls behavior: 'include' = only act on listed items, 'exclude' = act on everything except listed items."
+  ],
+
+  "apps": {
+    "_description": "Controls which Dell applications are targeted for removal.",
+    "mode": "exclude",
+    "_mode_options": "include = only remove apps in 'include' list | exclude = remove all Dell apps EXCEPT those in 'exclude' list",
+
+    "include": [
+      {
+        "name": "Dell SupportAssist",
+        "_reason": "Telemetry and remote diagnostics agent. Known performance impact and frequent pop-ups."
+      },
+      {
+        "name": "Dell SupportAssist OS Recovery",
+        "_reason": "Recovery partition tool. Not needed if using custom imaging."
+      },
+      {
+        "name": "Dell Digital Delivery",
+        "_reason": "Software delivery agent for Dell-bundled trial software."
+      },
+      {
+        "name": "Dell Customer Connect",
+        "_reason": "Telemetry and survey agent."
+      },
+      {
+        "name": "DellTypeCStatus",
+        "_reason": "USB-C status notification tool. Rarely useful in managed environments."
+      },
+      {
+        "name": "Dell Peripheral Manager",
+        "_reason": "Peripheral configuration tool. Not needed if peripherals are managed via other means."
+      },
+      {
+        "name": "Dell Power Manager",
+        "_reason": "Battery/power profile manager. Windows built-in power settings are sufficient."
+      },
+      {
+        "name": "Dell Display Manager",
+        "_reason": "Monitor management tool. Not needed on most managed endpoints."
+      },
+      {
+        "name": "Dell Optimizer",
+        "_reason": "AI-based performance tuner. Known to cause high CPU usage and conflicts."
+      }
+    ],
+
+    "exclude": [
+      {
+        "name": "Dell Command | Update",
+        "_reason": "BIOS and driver update tool. Critical for fleet management and patching."
+      },
+      {
+        "name": "Dell Trusted Device",
+        "_reason": "Security attestation agent. Required for some compliance frameworks."
+      }
+    ]
+  },
+
+  "services": {
+    "_description": "Controls which Dell services are stopped and disabled.",
+    "mode": "exclude",
+    "_mode_options": "include = only disable services in 'include' list | exclude = disable all Dell services EXCEPT those in 'exclude' list",
+
+    "include": [
+      {
+        "name": "DellClientManagementService",
+        "_reason": "Dell client management backend service."
+      },
+      {
+        "name": "Dell Hardware Support",
+        "_reason": "Hardware diagnostic service tied to SupportAssist."
+      },
+      {
+        "name": "SupportAssistAgent",
+        "_reason": "Main SupportAssist background agent."
+      },
+      {
+        "name": "DDVCollectorSvcApi",
+        "_reason": "Dell Data Vault telemetry collector API."
+      },
+      {
+        "name": "DDVDataCollector",
+        "_reason": "Dell Data Vault data collection service."
+      },
+      {
+        "name": "DDVRulesProcessor",
+        "_reason": "Dell Data Vault rules processing engine."
+      },
+      {
+        "name": "DellOptimizer",
+        "_reason": "Dell Optimizer background service."
+      }
+    ],
+
+    "exclude": [
+      {
+        "name": "Dell Command | Update",
+        "_reason": "Driver/BIOS update service. Critical for fleet patching."
+      },
+      {
+        "name": "DellTrustedDevice",
+        "_reason": "Security attestation service. Required for compliance."
+      }
+    ]
+  }
+}
